@@ -71,7 +71,7 @@ from discord import Intents, Client, Message
 import discord
 from discord.ext import commands
 import time
-from datetime import datetime
+from datetime import datetime, timedelta
 import nacl
 import asyncio
 import json
@@ -295,6 +295,10 @@ async def on_message(message: Message):
         msgauthorcache = message.author
     #user_message is the actual message (string), message is the Message object
     user_message = message.content
+
+    if "@everyone" in user_message:
+        await message.author.timeout(timedelta(seconds=120))
+
     if random_chance(10):
         if random_chance(100):
             await message.add_reaction(random_emoji(1)[0])
