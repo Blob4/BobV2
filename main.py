@@ -296,7 +296,7 @@ async def on_message(message: Message):
     #user_message is the actual message (string), message is the Message object
     user_message = message.content
 
-    if "@everyone" in user_message:
+    if "@everyone" in user_message and message.author.name == 'jdthomson':
         await message.author.timeout(timedelta(seconds=120))
 
     if random_chance(10):
@@ -373,8 +373,6 @@ async def on_voice_state_update(member: discord.Member, before: discord.VoiceSta
             json.dump(data, levels)
             
             
-            
-        
 
 
 @client.event
@@ -384,9 +382,6 @@ async def on_voice_channel_effect(effect: discord.VoiceChannelEffect):
     if effect.sound.id == 1213777673579528234 and effect.is_sound():
         print('leaving vc due to execution by firing squad')
         await vc.disconnect()
-
-
-
 
 #BLUEPRINT FOR COMMANDS
 @tree.command(name='ping', description='pings Bob, mainly for debugging') #this is a decorator, whatever that means. basically just copy this but change name and description to whatever you want user to see
